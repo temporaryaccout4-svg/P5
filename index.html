@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Samiksha ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Password screen */
+#lockScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  text-align: center;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: pink;
+  font-size: 16px;
+}
+
+/* Main content */
+#main {
+  display: none;
+}
+
+h1 {
+  font-size: 28px;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px pink; }
+  to { text-shadow: 0 0 20px red; }
+}
+
+/* Fireworks */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+  <h2>Enter Password 💖</h2>
+  <!-- FIXED: password is now visible -->
+  <input type="text" id="password" placeholder="Type here...">
+  <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+  <h1 id="text"></h1>
+  <p>Love you so so much 😘😘</p>
+  <canvas id="fireworks"></canvas>
+</div>
+
+<script>
+// PASSWORD CHECK
+function checkPassword() {
+  let pass = document.getElementById("password").value;
+  if (pass === "I Love You") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    typeText();
+    startFireworks();
+  } else {
+    alert("Wrong Password 😢");
+  }
+}
+
+// TYPING TEXT ANIMATION
+let message = "LOVE YOU MY MADAM ❤️";
+let i = 0;
+
+function typeText() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 80);
+  }
+}
+
+// FIREWORK EFFECT
+function startFireworks() {
+  let canvas = document.getElementById("fireworks");
+  let ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function createFirework() {
+    let x = Math.random() * canvas.width;
+    let y = Math.random() * canvas.height / 2;
+
+    for (let i = 0; i < 50; i++) {
+      particles.push({
+        x: x,
+        y: y,
+        dx: (Math.random() - 0.5) * 5,
+        dy: (Math.random() - 0.5) * 5,
+        life: 100
+      });
+    }
+  }
+
+  function animate() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+      p.x += p.dx;
+      p.y += p.dy;
+      p.life--;
+
+      ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+      ctx.fillRect(p.x, p.y, 3, 3);
+
+      if (p.life <= 0) {
+        particles.splice(index, 1);
+      }
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  setInterval(createFirework, 1000);
+  animate();
+}
+</script>
+
+</body>
+</html>
